@@ -1,0 +1,38 @@
+[package]
+name = "emailit-laravel"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Laravel for Rust integration for the Emailit Email API"
+license = "MIT"
+repository = "https://github.com/emailit/emailit-laravel-rust"
+homepage = "https://emailit.com"
+documentation = "https://docs.rs/emailit-laravel"
+readme = "README.md"
+keywords = ["emailit", "laravel", "email", "mail", "transport"]
+categories = ["email", "web-programming", "api-bindings"]
+
+[lib]
+name = "emailit_laravel"
+
+[dependencies]
+laravel = { package = "laravel-rust", version = "0.3", default-features = false }
+emailit = "2"
+base64 = "0.23"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+url = "2"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "io-util", "time"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+missing_debug_implementations = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+redundant_clone = "warn"
