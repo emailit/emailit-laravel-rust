@@ -50,6 +50,7 @@ jobs:
         id: notes
         run: |
           TAG=${GITHUB_REF#refs/tags/}
+          echo "version=${TAG#v}" >> $GITHUB_OUTPUT
           PREV_TAG=$(git tag --sort=-v:refname | grep -A1 "^${TAG}$" | tail -n1)
           if [ -z "$PREV_TAG" ] || [ "$PREV_TAG" = "$TAG" ]; then
             echo "body=Initial release" >> $GITHUB_OUTPUT
@@ -71,7 +72,7 @@ jobs:
 
             ```toml
             [dependencies]
-            emailit-laravel = "${{ github.ref_name }}"
+            emailit-laravel = "${{ steps.notes.outputs.version }}"
             ```
 
             ## Changes

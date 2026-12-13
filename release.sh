@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-CURRENT_VERSION="0.1.0"
+CURRENT_VERSION="2.0.1"
 
 if [ $# -ge 1 ]; then
     NEW_VERSION="$1"
@@ -11,7 +11,7 @@ else
 fi
 
 if ! [[ "$NEW_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-    echo "Error: Version must be in semver format (e.g. 0.1.1)"
+    echo "Error: Version must be in semver format (e.g. 2.0.2)"
     exit 1
 fi
 
